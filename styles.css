@@ -122,3 +122,15 @@ nav a:hover { text-decoration: underline; }
   .article-card { row-gap: 6px; }
   .article-card p { grid-column: 1; margin-top: 0; }
 }
+
+.spec-figure { margin: 20px 0 28px; }
+.diagram-wrap {
+  max-height: min(72vh, 760px);
+  overflow: auto;
+  padding: clamp(8px, 2vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.diagram-wrap img { display: block; max-width: none; height: auto; margin-inline: auto; }
+.spec-figure figcaption { margin-top: 7px; color: var(--muted); font-size: .9rem; }

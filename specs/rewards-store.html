@@ -41,20 +41,128 @@
 <h3>Фронтенд</h3><ul><li>Пользовательские экраны: каталог, избранное, корзина, оформление заказа и история заказов.</li><li>Экраны администратора: список складских позиций, создание и редактирование товаров, список заказов и управление статусом заказа.</li></ul><h3>Бэкенд</h3><ul><li>Хранение категорий, товарных вариантов, остатков, заказов, истории статусов, корзины, избранного и подписок.</li><li>Обновление остатков при заказе и возможность ручной корректировки администратором.</li><li>В первой версии хранится текущее количество. Отдельный журнал движений склада не ведётся.</li></ul>
 </section>
 <section class="spec-section" id="data"><h2>Модель данных</h2>
+<h3>Категория</h3>
+<p>Категории товаров</p>
 <div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
-<thead><tr><th scope="col">Сущность</th><th scope="col">Что хранится</th></tr></thead><tbody>
-<tr><td>Категория</td><td>Название, описание и даты изменений.</td></tr>
-<tr><td>Товар</td><td>Название, описание, стоимость в баллах, категория и признак доступности.</td></tr>
-<tr><td>Атрибут товара</td><td>Предопределённая характеристика, например цвет или размер.</td></tr>
-<tr><td>Значение атрибута</td><td>Допустимое значение характеристики, например зелёный цвет или размер M.</td></tr>
-<tr><td>Товарный вариант и остаток</td><td>Связь с товаром, сочетание характеристик и доступное количество.</td></tr>
-<tr><td>Изображение</td><td>Связь изображения с конкретным товарным вариантом.</td></tr>
-<tr><td>Заказ</td><td>Владелец заказа, статус, пункт выдачи, получатель и даты изменений.</td></tr>
-<tr><td>Позиция заказа</td><td>Выбранный товарный вариант и количество.</td></tr>
-<tr><td>Списание баллов</td><td>Связь заказа с операцией списания и время её выполнения.</td></tr>
-<tr><td>История статусов</td><td>Состояние заказа и время перехода.</td></tr>
-<tr><td>Избранное</td><td>Связь пользователя с сохранённым товарным вариантом.</td></tr>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Название</td><td>varchar(255)</td><td>+</td><td>Название категории</td></tr>
+<tr><td>Описание</td><td>text</td><td>-</td><td>Описание категории</td></tr>
+<tr><td>Дата создания</td><td>timestamp(0)</td><td>+</td><td>Дата и время создания</td></tr>
+<tr><td>Дата изменения</td><td>timestamp(0)</td><td>+</td><td>Дата и время изменения</td></tr>
+<tr><td>Дата удаления</td><td>timestamp(0)</td><td>-</td><td>Дата и время удаления</td></tr>
 </tbody></table></div>
+<h3>Товар</h3>
+<p>Данные товаров</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Название</td><td>varchar(255)</td><td>+</td><td>Название товара</td></tr>
+<tr><td>Описание</td><td>text</td><td>-</td><td>Описание товара</td></tr>
+<tr><td>Идентификатор категории</td><td>uuid</td><td>+</td><td>Категория товара</td></tr>
+<tr><td>Цена</td><td>integer</td><td>+</td><td>Цена</td></tr>
+<tr><td>Дата создания</td><td>timestamp(0)</td><td>+</td><td>Дата и время создания</td></tr>
+<tr><td>Дата изменения</td><td>timestamp(0)</td><td>+</td><td>Дата и время изменения</td></tr>
+<tr><td>Дата удаления</td><td>timestamp(0)</td><td>-</td><td>Дата и время удаления</td></tr>
+</tbody></table></div>
+<h3>Атрибут</h3>
+<p>Возможные атрибуты, которые можно использовать как характеристики товара. Например, цвет, размер и т.д.</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>varchar</td><td>+</td><td>Идентификатор атрибута</td></tr>
+<tr><td>Название</td><td>varchar</td><td>+</td><td>Название атрибута (цвет, размер)</td></tr>
+</tbody></table></div>
+<ul><li>На текущий момент будут только предопределенные значения</li><li>цвет</li><li>размер</li><li>В будущем добавим возможность создавать свои атрибуты</li></ul>
+<h3>Значение атрибута</h3>
+<p>Таблица возможных значений атрибутов товара, которые можно использовать. Например, зеленый, красный, желтый</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор значения атрибута</td></tr>
+<tr><td>Код атрибута</td><td>varchar</td><td>+</td><td>Идентификатор атрибута. Нужно для того, чтобы юзер мог выбирать не из всех возможных значений, а из возможных значений атрибута</td></tr>
+<tr><td>Название</td><td>text</td><td>+</td><td>Название значения атрибута (зеленый, красный, синий; s, m, l)</td></tr>
+<tr><td>Дата создания</td><td>timestamp(0)</td><td>+</td><td>Дата и время создания</td></tr>
+<tr><td>Дата изменения</td><td>timestamp(0)</td><td>+</td><td>Дата и время изменения</td></tr>
+<tr><td>Дата удаления</td><td>timestamp(0)</td><td>-</td><td>Дата и время удаления</td></tr>
+</tbody></table></div>
+<h3>Товарная единица</h3>
+<ul><li>Запасы товара. В ней создаётся количество имеющегося товара с характеристиками (Атрибут).</li><li>Если количество товара изменяется, то мы просто заменяем Остаток на складе на новое значение. Пока логирования приходов и расходов со склада не будет вестись.</li></ul>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Идентификатор товара</td><td>uuid</td><td>+</td><td>Идентификатор товара</td></tr>
+<tr><td>Количество</td><td>integer</td><td>+</td><td>Количество в наличии</td></tr>
+<tr><td>Дата создания</td><td>timestamp(0)</td><td>+</td><td>Дата и время создания</td></tr>
+<tr><td>Дата изменения</td><td>timestamp(0)</td><td>+</td><td>Дата и время изменения</td></tr>
+<tr><td>Дата удаления</td><td>timestamp(0)</td><td>-</td><td>Дата и время удаления</td></tr>
+</tbody></table></div>
+<h3>Изображение товарной единицы</h3>
+<p>Данные изображений запасов товаров</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Идентификатор товарной единицы</td><td>uuid</td><td>+</td><td>Категория товара</td></tr>
+<tr><td>Изображение</td><td>uuid</td><td>+</td><td>Идентификатор изображения</td></tr>
+<tr><td>Дата создания</td><td>timestamp(0)</td><td>+</td><td>Дата и время создания</td></tr>
+<tr><td>Дата изменения</td><td>timestamp(0)</td><td>+</td><td>Дата и время изменения</td></tr>
+<tr><td>Дата удаления</td><td>timestamp(0)</td><td>-</td><td>Дата и время удаления</td></tr>
+</tbody></table></div>
+<h3>Атрибуты товарного варианта</h3>
+<p>Товары на складе со значениями атрибутов. Атрибутов может быть много и они могут повторяться у одного товара, т.е цвет зеленый + размер s и т.д.</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Идентификатор товарной единицы</td><td>uuid</td><td>+</td><td>Идентификатор запаса</td></tr>
+<tr><td>Код атрибута</td><td>varchar</td><td>+</td><td>Идентификатор атрибута. Дублим для упрощения запросов</td></tr>
+<tr><td>Идентификатор значения атрибута</td><td>uuid</td><td>+</td><td>Идентификатор значения атрибута</td></tr>
+</tbody></table></div>
+<h3>Заказ</h3>
+<p>Заказы на товары</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор заказа</td></tr>
+<tr><td>Идентификатор пользователя</td><td>uuid</td><td>+</td><td>Идентификатор пользователя</td></tr>
+<tr><td>Статус</td><td>varchar</td><td>+</td><td>Статус заказа</td></tr>
+<tr><td>Пункт выдачи</td><td>uuid</td><td>-</td><td>Идентификатор пункта выдачи заказа</td></tr>
+<tr><td>Получатель</td><td>uuid</td><td>-</td><td>Идентификатор получателя заказа</td></tr>
+<tr><td>Дата создания</td><td>timestamp(0)</td><td>+</td><td>Дата и время создания</td></tr>
+<tr><td>Дата изменения</td><td>timestamp(0)</td><td>+</td><td>Дата и время изменения</td></tr>
+<tr><td>Дата удаления</td><td>timestamp(0)</td><td>-</td><td>Дата и время удаления</td></tr>
+</tbody></table></div>
+<h3>Позиция заказа</h3>
+<p>Товары в заказе, которые приобретает пользователь</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Идентификатор заказа</td><td>uuid</td><td>+</td><td>Идентификатор заказа</td></tr>
+<tr><td>Идентификатор товарной единицы</td><td>uuid</td><td>+</td><td>Идентификатор товара с атрибутами, который приобретается</td></tr>
+<tr><td>Количество</td><td>integer</td><td>+</td><td>Количество товара в заказе</td></tr>
+</tbody></table></div>
+<h3>Попытка оплаты</h3>
+<p>Оплаты по заказу</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Идентификатор заказа</td><td>uuid</td><td>+</td><td>Идентификатор заказа</td></tr>
+<tr><td>Идентификатор операции</td><td>uuid</td><td>+</td><td>Идентификатор транзакции</td></tr>
+<tr><td>Дата создания</td><td>timestamp</td><td>+</td><td>Дата и время создания</td></tr>
+</tbody></table></div>
+<h3>История статусов заказа</h3>
+<p>Статус заказа</p>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Идентификатор заказа</td><td>uuid</td><td>+</td><td>Идентификатор заказа</td></tr>
+<tr><td>Статус</td><td>varchar</td><td>+</td><td>Статус заказа</td></tr>
+<tr><td>Дата смены статуса</td><td>timestamp</td><td>+</td><td>Дата и время изменения статуса</td></tr>
+</tbody></table></div>
+<h3>Избранное</h3>
+<ul><li>Избранные товары</li><li>Данные пользователя по отслеживаемым товарам, которые нравятся пользователю, но он пока их не покупает или ждет поступления.</li></ul>
+<div class="table-wrap" role="region" aria-label="Таблица требований или данных" tabindex="0"><table>
+<thead><tr><th scope="col">Поле</th><th scope="col">Тип данных</th><th scope="col">Обязательность</th><th scope="col">Описание</th></tr></thead><tbody>
+<tr><td>Идентификатор записи</td><td>uuid</td><td>+</td><td>Идентификатор</td></tr>
+<tr><td>Идентификатор пользователя</td><td>uuid</td><td>+</td><td>Идентификатор пользователя</td></tr>
+<tr><td>Идентификатор товарной единицы</td><td>uuid</td><td>+</td><td>Идентификатор товара с атрибутами</td></tr>
+</tbody></table></div><figure class="spec-figure"><div class="diagram-wrap" tabindex="0" role="region" aria-label="Связи сущностей магазина вознаграждений"><img src="diagrams/rewards-model.svg" alt="Связи сущностей магазина вознаграждений" loading="lazy"></div><figcaption>Связи сущностей магазина вознаграждений</figcaption></figure>
 </section>
   </main>
 </body>
