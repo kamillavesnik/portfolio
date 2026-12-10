@@ -6,8 +6,9 @@
   <meta name="description" content="Камилла Веснинская, ведущий системный аналитик и тимлид. Технические задания и опыт работы в системном анализе.">
   <title>Камилла Веснинская · Системный аналитик</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portfolio.css">
 </head>
-<body>
+<body class="portfolio-home">
   <a class="skip" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -19,33 +20,61 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero shell" aria-labelledby="name">
-      <div class="hero-inner">
-        <p class="role">Ведущий системный аналитик <span aria-hidden="true">·</span> Тимлид</p>
-        <h1 id="name">Камилла Веснинская</h1>
-        <p class="intro">Проектирую API, интеграции и пользовательские сценарии. Руковожу двумя командами аналитики, выстраиваю работу с требованиями и провожу ревью.</p>
-        <div class="actions">
-          <a class="button primary" href="#specifications">Смотреть техзадания <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="#experience">Опыт работы</a>
-        </div>
+    <section class="cover shell" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="cover-name">Камилла Веснинская <span>·</span> Тимлид</p>
+        <h1 id="cover-title"><span>Системный</span> <span>аналитик<span class="cover-period">.</span></span></h1>
+        <p class="cover-lead">Проектирую API, интеграции<br class="cover-break"> и пользовательские сценарии.</p>
+        <p class="cover-description">Руковожу двумя командами аналитики, выстраиваю работу с требованиями и провожу ревью.</p>
+        <a class="cover-action" href="#specifications"><span class="cover-action-icon" aria-hidden="true">↓</span> Смотреть техзадания</a>
+      </div>
+      <div class="cover-art" aria-hidden="true">
+        <img src="assets/editorial-portrait.webp" alt="" width="840" height="1050" fetchpriority="high">
+        <span class="cover-mark"></span>
       </div>
     </section>
 
-    <section class="shell section" id="specifications" aria-labelledby="specifications-title">
-      <h2 id="specifications-title">Технические задания</h2>
-      <div class="spec-grid">
-        <article class="spec-card">
-          <h3><a href="specs/bookstore-checkout.html">Оформление и оплата заказа в книжном интернет-магазине <span class="arrow-out" aria-hidden="true"></span></a></h3>
-          <p>Корзина, создание заказа, интеграция с платёжным провайдером и статусная модель.</p>
+    <ul class="practice-strip shell" aria-label="Направления работы">
+      <li><span>API</span> Контракты и схемы данных</li>
+      <li><span>Интеграции</span> Сценарии и статусы</li>
+      <li><span>2 команды</span> Требования и ревью</li>
+    </ul>
+
+    <section class="shell works" id="specifications" aria-labelledby="specifications-title">
+      <div class="work-heading"><h2 id="specifications-title">Технические задания</h2></div>
+      <div class="work-grid">
+        <article class="work-card">
+          <a class="work-link" href="specs/bookstore-checkout.html" aria-labelledby="bookstore-title">
+            <div class="work-art work-art-book" aria-hidden="true">
+              <div class="book-visual"><span></span><span></span><span></span></div>
+            </div>
+            <div class="work-caption">
+              <div>
+                <h3 id="bookstore-title">Оформление и оплата заказа в книжном интернет-магазине</h3>
+                <p>Корзина, создание заказа, интеграция с платёжным провайдером и статусная модель.</p>
+              </div>
+              <span class="work-arrow"><span class="arrow-out" aria-hidden="true"></span></span>
+            </div>
+          </a>
         </article>
-        <article class="spec-card">
-          <h3><a href="specs/rewards-store.html">Магазин вознаграждений <span class="arrow-out" aria-hidden="true"></span></a></h3>
-          <p>Каталог, корзина, заказы за баллы, складские остатки и модель данных.</p>
+        <article class="work-card">
+          <a class="work-link" href="specs/rewards-store.html" aria-labelledby="rewards-title">
+            <div class="work-art work-art-rewards" aria-hidden="true">
+              <div class="interface-visual"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="work-caption">
+              <div>
+                <h3 id="rewards-title">Магазин вознаграждений</h3>
+                <p>Каталог, корзина, заказы за баллы, складские остатки и модель данных.</p>
+              </div>
+              <span class="work-arrow"><span class="arrow-out" aria-hidden="true"></span></span>
+            </div>
+          </a>
         </article>
       </div>
     </section>
 
-    <section class="experience section" id="experience" aria-labelledby="experience-title">
+    <section class="experience" id="experience" aria-labelledby="experience-title">
       <div class="shell experience-layout">
         <h2 id="experience-title">Опыт работы</h2>
         <ol class="timeline">
