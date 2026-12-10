@@ -1,0 +1,2378 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API магазина вознаграждений",
+    "description": "Обезличенная версия исходного контракта. Адрес сервера условный.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": ""
+    }
+  ],
+  "paths": {
+    "/example/rewards/admin/categories": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.category collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalItems": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AdminCategoryListItem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "totalItems"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Получение списка категорий в магазине",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The collection page number",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "The number of items per page",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 0
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "deleted",
+            "in": "query",
+            "description": "Выводит удаленные записи (**only** - только удаленные, **with** - включая удаленные).",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "only",
+                "with"
+              ]
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          }
+        ],
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "201": {
+            "description": "rewards.category resource created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCategoryDetail"
+                }
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          }
+        },
+        "summary": "Добавление категорий магазина",
+        "description": "",
+        "parameters": [],
+        "requestBody": {
+          "description": "The new rewards.category resource",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminCategoryCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/categories/{id}": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.category resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCategoryDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "summary": "Получение категории магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.category identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "204": {
+            "description": "rewards.category resource deleted"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "summary": "Удаление категории магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.category identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "deprecated": false
+      },
+      "patch": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.category resource updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCategoryDetail"
+                }
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "summary": "Изменение категории магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.category identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "requestBody": {
+          "description": "The updated rewards.category resource",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminCategoryUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/categories/{id}/restore": {
+      "post": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "204": {
+            "description": "rewards.category resource created",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          }
+        },
+        "summary": "Восстановление категории магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.category identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/attributes": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.attribute collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalItems": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AdminAttributeListItem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "totalItems"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Получение списка атрибутов в магазине",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The collection page number",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "The number of items per page",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 0
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          }
+        ],
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/attributes/{attributeId}/values": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.attribute-values collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalItems": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AdminAttributeValueListItem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "totalItems"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Получение списка значений атрибутов в магазине",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The collection page number",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "The number of items per page",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 0
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "attributeId",
+            "in": "path",
+            "description": "rewards.attributе identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          }
+        ],
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/attributes/{attributeId}/values/{id}": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.attributе-value resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAttributeValueDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "summary": "Получение значения атрибута магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.value-attributе identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          },
+          {
+            "name": "attributeId",
+            "in": "path",
+            "description": "rewards.attributе identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "deprecated": false
+      },
+      "patch": {
+        "tags": [
+          "Магазин вознаграждений. Справочник. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.attributе resource updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAttributeValueDetail"
+                }
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "summary": "Изменение значения атрибута магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.value-attributе identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          },
+          {
+            "name": "attributeId",
+            "in": "path",
+            "description": "rewards.attributе identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "requestBody": {
+          "description": "The updated rewards.attributе-value resource",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminAttributeValueUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/products": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.products collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalItems": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AdminProductListItem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "totalItems"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Получение списка товаров в магазине",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The collection page number",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "The number of items per page",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 0
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "deleted",
+            "in": "query",
+            "description": "Выводит удаленные записи (**only** - только удаленные, **with** - включая удаленные).",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "only",
+                "with"
+              ]
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          }
+        ],
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "Магазин вознаграждений. Админ"
+        ],
+        "responses": {
+          "201": {
+            "description": "rewards.product resource created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminVariantFeatureDetail"
+                }
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          }
+        },
+        "summary": "Добавление товара в магазина",
+        "description": "",
+        "parameters": [],
+        "requestBody": {
+          "description": "The new product resource",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminProductCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/products/{id}": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.product-attribute resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminVariantFeatureDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "summary": "Получение товара магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.product identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "deprecated": false
+      },
+      "delete": {
+        "tags": [
+          "Магазин вознаграждений. Админ"
+        ],
+        "responses": {
+          "204": {
+            "description": "rewards.product resource deleted"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "summary": "Удаление товара магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.product identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "deprecated": false
+      },
+      "put": {
+        "tags": [
+          "Магазин вознаграждений. Админ"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.product resource updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminVariantFeatureDetail"
+                }
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          },
+          "404": {
+            "description": "Resource not found"
+          }
+        },
+        "summary": "Изменение товара магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.product identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "requestBody": {
+          "description": "The updated rewards.product resource",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminProductUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/products/{id}/restore": {
+      "post": {
+        "tags": [
+          "Магазин вознаграждений. Админ"
+        ],
+        "responses": {
+          "204": {
+            "description": "rewards.product resource created",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          }
+        },
+        "summary": "Восстановление товара магазина",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.product identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "deprecated": false
+      }
+    },
+    "/example/rewards/products": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.products collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalItems": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CatalogListItem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "totalItems"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Получение списка Товаров в магазине",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The collection page number",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "The number of items per page",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 0
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          }
+        ],
+        "deprecated": false
+      }
+    },
+    "/example/rewards/products/{id}": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.products collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogProduct"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Получение товара в магазине",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.product identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "deprecated": false
+      }
+    },
+    "/example/rewards/categories": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.categories collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalItems": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CatalogCategoryListItem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "totalItems"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Получение списка категорий в магазине",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The collection page number",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "The number of items per page",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 0
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          }
+        ],
+        "deprecated": false
+      }
+    },
+    "/example/rewards/account/orders": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.order collection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalItems": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "example": 1
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrderListItem"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "totalItems"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "summary": "Получение списка заказов",
+        "description": "",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The collection page number",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "itemsPerPage",
+            "in": "query",
+            "description": "The number of items per page",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": true,
+            "schema": {
+              "type": "integer",
+              "default": 15,
+              "minimum": 0
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "createdAt[before]",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          },
+          {
+            "name": "createdAt[after]",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "explode": false,
+            "allowReserved": false
+          }
+        ],
+        "deprecated": false
+      },
+      "post": {
+        "tags": [
+          "Магазин вознаграждений"
+        ],
+        "responses": {
+          "201": {
+            "description": "rewards.order resource created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetail"
+                }
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          }
+        },
+        "summary": "Создание заказа",
+        "description": "",
+        "parameters": [],
+        "requestBody": {
+          "description": "The new rewards.order resource",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCreateResult"
+              }
+            }
+          },
+          "required": true
+        },
+        "deprecated": false
+      }
+    },
+    "/example/rewards/account/orders/{id}": {
+      "get": {
+        "tags": [
+          "Магазин вознаграждений"
+        ],
+        "responses": {
+          "200": {
+            "description": "rewards.order ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalItems": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "example": 1
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OrderDetail"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "totalItems"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.order identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "summary": "Получение данных заказа",
+        "description": "",
+        "deprecated": false
+      }
+    },
+    "/example/rewards/admin/orders/{id}/statuses": {
+      "post": {
+        "tags": [
+          "Магазин вознаграждений. Админ"
+        ],
+        "responses": {
+          "204": {
+            "description": "rewards.order.status resource created",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "links": {}
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "422": {
+            "description": "Unprocessable entity"
+          }
+        },
+        "summary": "Установка статуса заказа",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "rewards.order identifier",
+            "required": true,
+            "deprecated": false,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "requestBody": {
+          "description": "rewards.order resource",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderStatusChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "OrderStatusChange": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "description": "Устанавливаемый статус",
+            "type": "string",
+            "enum": [
+              "done",
+              "approved",
+              "rejected"
+            ]
+          },
+          "comment": {
+            "maxLength": 255,
+            "writeOnly": true,
+            "description": "Комментарий",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ProductLookup": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Худи",
+            "type": "string"
+          },
+          "description": {
+            "example": "Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/components/schemas/AdminCategoryDetail"
+          },
+          "price": {
+            "example": 20,
+            "type": "integer"
+          }
+        }
+      },
+      "OrderReference": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductMedia"
+            }
+          },
+          "quantity": {
+            "description": "Количество товара в заказе",
+            "example": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VariantFeatureValues"
+            }
+          },
+          "product": {
+            "$ref": "#/components/schemas/ProductLookup"
+          }
+        }
+      },
+      "OrderCreateReference": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "productItemId": {
+            "description": "Идентификатор товара в заказе",
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "quantity": {
+            "description": "Количество товара в заказе",
+            "example": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "OrderListItem": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "status": {
+            "readOnly": true,
+            "description": "Текущий статус",
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved"
+            ]
+          },
+          "createdAt": {
+            "readOnly": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "officeName": {
+            "readOnly": true,
+            "example": "Реманова",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "assignedPerson": {
+            "readOnly": true,
+            "$ref": "#/components/schemas/Recipient"
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "Recipient": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "readOnly": true,
+            "example": "Иванов Иван",
+            "type": "string"
+          },
+          "avatarUrl": {
+            "readOnly": true,
+            "example": "/resources/public/media/file-name.jpeg",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "OrderDetail": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "status": {
+            "readOnly": true,
+            "description": "Текущий статус",
+            "type": "string",
+            "enum": [
+              "pending",
+              "approved"
+            ]
+          },
+          "createdAt": {
+            "readOnly": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "office": {
+            "readOnly": true,
+            "$ref": "#/components/schemas/PickupPoint"
+          },
+          "assignedPerson": {
+            "readOnly": true,
+            "$ref": "#/components/schemas/Recipient"
+          },
+          "items": {
+            "description": "Список Товаров к заказу",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderReference"
+            }
+          }
+        }
+      },
+      "PickupPoint": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Реманова"
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "example": "Кипр"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "cy1"
+          },
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "г Лимассол, ул Ленина, дом 2"
+          }
+        }
+      },
+      "OrderCreateResult": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "officeId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "assignedPerson": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "products": {
+            "description": "Список Товаров к заказу",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderCreateReference"
+            }
+          }
+        },
+        "required": [
+          "amount"
+        ]
+      },
+      "CatalogListItem": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Хуgди",
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductMedia"
+            }
+          },
+          "category": {
+            "$ref": "#/components/schemas/AdminCategoryDetail"
+          },
+          "avaiableAttributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableAttributes"
+            }
+          },
+          "productItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductVariant"
+            }
+          }
+        }
+      },
+      "AvailableAttributes": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "attributeCode": {
+            "example": "color",
+            "type": "string"
+          },
+          "name": {
+            "example": "Зелёный",
+            "type": "string"
+          }
+        }
+      },
+      "CatalogProduct": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Худи",
+            "type": "string"
+          },
+          "description": {
+            "example": "Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.",
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductMedia"
+            }
+          },
+          "category": {
+            "$ref": "#/components/schemas/AdminCategoryDetail"
+          },
+          "avaiableAttributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AvailableAttributes"
+            }
+          },
+          "productItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductVariant"
+            }
+          }
+        }
+      },
+      "AdminAttributeListItem": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "color",
+            "type": "string"
+          }
+        }
+      },
+      "AdminAttributeValueListItem": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Зелёный",
+            "type": "string"
+          }
+        }
+      },
+      "AdminAttributeValueCreate": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "example": "Зелёный",
+            "type": "string"
+          },
+          "attributId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "AdminAttributeValueDetail": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Зелёный",
+            "type": "string"
+          }
+        }
+      },
+      "AdminAttributeValueUpdate": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "example": "Зелёный",
+            "type": "string"
+          }
+        }
+      },
+      "VariantFeatureLink": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "attribute": {
+            "$ref": "#/components/schemas/AdminAttributeListItem"
+          },
+          "attributeValue": {
+            "$ref": "#/components/schemas/AdminAttributeValueDetail"
+          }
+        }
+      },
+      "ProductMedia": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ProductVariant": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "quantity": {
+            "example": 3,
+            "type": "integer"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductMedia"
+            }
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VariantFeatureValues"
+            }
+          }
+        }
+      },
+      "VariantFeatureValues": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "attributeCode": {
+            "example": "color",
+            "type": "string"
+          },
+          "valueId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "AdminVariantFeatureListItem": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Худи",
+            "type": "string"
+          },
+          "price": {
+            "example": 20,
+            "type": "integer"
+          },
+          "category": {
+            "$ref": "#/components/schemas/AdminCategoryDetail"
+          },
+          "inventoryProduct": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InventoryProduct"
+            }
+          }
+        }
+      },
+      "AdminVariantFeatureCreate": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "quantity": {
+            "example": 3,
+            "type": "integer"
+          },
+          "imageIds": {
+            "uniqueItems": true,
+            "example": [
+              "123e4567-e89b-12d3-a456-426614174000"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributeIds": {
+            "uniqueItems": true,
+            "example": [
+              "123e4567-e89b-12d3-a456-426614174000"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "VariantFeatureShortLink": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "attributeId": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "attributeValueId": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "AdminVariantFeatureDetail": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Худи",
+            "type": "string"
+          },
+          "description": {
+            "example": "Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.",
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductMedia"
+            }
+          },
+          "category": {
+            "$ref": "#/components/schemas/AdminCategoryDetail"
+          },
+          "productItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductVariant"
+            }
+          }
+        }
+      },
+      "AdminVariantFeatureUpdate": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "quantity": {
+            "example": 3,
+            "type": "integer"
+          },
+          "imageIds": {
+            "uniqueItems": true,
+            "example": [
+              "123e4567-e89b-12d3-a456-426614174000"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributeIds": {
+            "uniqueItems": true,
+            "example": [
+              "123e4567-e89b-12d3-a456-426614174000"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AdminProductListItem": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Худи",
+            "type": "string"
+          },
+          "description": {
+            "example": "Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.",
+            "type": "string"
+          },
+          "price": {
+            "example": 20,
+            "type": "integer"
+          },
+          "image": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductMedia"
+            }
+          },
+          "category": {
+            "$ref": "#/components/schemas/AdminCategoryDetail"
+          }
+        }
+      },
+      "AdminProductCreate": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "example": "Худи",
+            "type": "string"
+          },
+          "description": {
+            "example": "Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.",
+            "type": "string"
+          },
+          "price": {
+            "example": 20,
+            "type": "integer"
+          },
+          "categoryId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "productItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminVariantFeatureCreate"
+            }
+          }
+        }
+      },
+      "AdminProductDetail": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Худи",
+            "type": "string"
+          },
+          "description": {
+            "example": "Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.",
+            "type": "string"
+          },
+          "price": {
+            "example": 20,
+            "type": "integer"
+          },
+          "image": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductMedia"
+            }
+          },
+          "category": {
+            "$ref": "#/components/schemas/AdminCategoryDetail"
+          }
+        }
+      },
+      "AdminProductUpdate": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "name": {
+            "example": "Худи",
+            "type": "string"
+          },
+          "description": {
+            "example": "Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.",
+            "type": "string"
+          },
+          "price": {
+            "example": 20,
+            "type": "integer"
+          },
+          "categoryId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "productItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminVariantFeatureUpdate"
+            }
+          }
+        }
+      },
+      "AdminCategoryListItem": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Взрослые",
+            "type": "string"
+          },
+          "isDeleted": {
+            "readOnly": true,
+            "type": "boolean"
+          }
+        }
+      },
+      "CatalogCategoryListItem": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Взрослые",
+            "type": "string"
+          }
+        }
+      },
+      "AdminCategoryCreate": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "example": "Дети",
+            "type": "string"
+          }
+        }
+      },
+      "AdminCategoryDetail": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "id": {
+            "readOnly": true,
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "name": {
+            "example": "Дети",
+            "type": "string"
+          },
+          "isDeleted": {
+            "readOnly": true,
+            "type": "boolean"
+          }
+        }
+      },
+      "AdminCategoryUpdate": {
+        "type": "object",
+        "description": "",
+        "deprecated": false,
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "example": "Дети",
+            "type": "string"
+          }
+        }
+      },
+      "InventoryProduct": {
+        "description": "Ссылка на эту схему присутствует во вложении. Определение схемы в исходном файле отсутствует."
+      }
+    },
+    "responses": {},
+    "parameters": {},
+    "examples": {},
+    "requestBodies": {},
+    "headers": {},
+    "securitySchemes": {
+      "JWT": {
+        "type": "http",
+        "description": "",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "JWT": []
+    }
+  ],
+  "tags": [],
+  "webhooks": {}
+}

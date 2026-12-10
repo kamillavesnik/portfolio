@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swagger · Магазин вознаграждений</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="rewards-api.js"></script>
+</head>
+<body>
+  <main class="shell spec-page">
+    <a class="spec-back" href="rewards-store.html#swagger">← К техническому заданию</a>
+    <header class="spec-heading">
+      <h1>Swagger магазина вознаграждений</h1>
+      <p>OpenAPI 3.1.0 из приложенной документации. Префикс маршрутов условный, для просмотра публичной версии.</p>
+    </header>
+    <a class="button primary" href="rewards-openapi.json" download>Скачать OpenAPI JSON</a>
+    <nav class="spec-toc api-toc" aria-label="Разделы API"><ul><li><a href="#group-0">Магазин вознаграждений. Справочник. Админ</a></li><li><a href="#group-1">Магазин вознаграждений. Админ</a></li><li><a href="#group-2">Магазин вознаграждений</a></li><li><a href="#schemas">Схемы данных</a></li></ul></nav>
+    <section class="spec-section" id="group-0"><h2>Магазин вознаграждений. Справочник. Админ</h2>
+<details class="api-operation" id="get-example-rewards-admin-categories"><summary><span class="api-method">GET</span> <code>/example/rewards/admin/categories</code> <span>Получение списка категорий в магазине</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>page</td><td>query</td><td>integer</td><td>Нет</td><td>The collection page number</td></tr><tr><td>itemsPerPage</td><td>query</td><td>integer</td><td>Нет</td><td>The number of items per page</td></tr><tr><td>search</td><td>query</td><td>string</td><td>Нет</td><td>Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.</td></tr><tr><td>deleted</td><td>query</td><td>string</td><td>Нет</td><td>Выводит удаленные записи (**only** - только удаленные, **with** - включая удаленные).</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.category collection</summary><p><code>application/json</code></p><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;totalItems&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    },
+    &quot;items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AdminCategoryListItem&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;items&quot;,
+    &quot;totalItems&quot;
+  ]
+}</code></pre></details></div></details>
+<details class="api-operation" id="post-example-rewards-admin-categories"><summary><span class="api-method">POST</span> <code>/example/rewards/admin/categories</code> <span>Добавление категорий магазина</span></summary><div class="api-body"><h3>Тело запроса</h3><p><code>application/json</code></p><p><a href="#schema-AdminCategoryCreate">AdminCategoryCreate</a></p><h3>Ответы</h3><details class="api-response"><summary><code>201</code> rewards.category resource created</summary><p><code>application/json</code></p><p><a href="#schema-AdminCategoryDetail">AdminCategoryDetail</a></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details></div></details>
+<details class="api-operation" id="get-example-rewards-admin-categories-id"><summary><span class="api-method">GET</span> <code>/example/rewards/admin/categories/{id}</code> <span>Получение категории магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.category identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.category resource</summary><p><code>application/json</code></p><p><a href="#schema-AdminCategoryDetail">AdminCategoryDetail</a></p></details><details class="api-response"><summary><code>404</code> Resource not found</summary></details></div></details>
+<details class="api-operation" id="delete-example-rewards-admin-categories-id"><summary><span class="api-method">DELETE</span> <code>/example/rewards/admin/categories/{id}</code> <span>Удаление категории магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.category identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>204</code> rewards.category resource deleted</summary></details><details class="api-response"><summary><code>404</code> Resource not found</summary></details></div></details>
+<details class="api-operation" id="patch-example-rewards-admin-categories-id"><summary><span class="api-method">PATCH</span> <code>/example/rewards/admin/categories/{id}</code> <span>Изменение категории магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.category identifier</td></tr></tbody></table></div><h3>Тело запроса</h3><p><code>application/json</code></p><p><a href="#schema-AdminCategoryUpdate">AdminCategoryUpdate</a></p><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.category resource updated</summary><p><code>application/json</code></p><p><a href="#schema-AdminCategoryDetail">AdminCategoryDetail</a></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details><details class="api-response"><summary><code>404</code> Resource not found</summary></details></div></details>
+<details class="api-operation" id="post-example-rewards-admin-categories-id-restore"><summary><span class="api-method">POST</span> <code>/example/rewards/admin/categories/{id}/restore</code> <span>Восстановление категории магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.category identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>204</code> rewards.category resource created</summary><p><code>application/json</code></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details></div></details>
+<details class="api-operation" id="get-example-rewards-admin-attributes"><summary><span class="api-method">GET</span> <code>/example/rewards/admin/attributes</code> <span>Получение списка атрибутов в магазине</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>page</td><td>query</td><td>integer</td><td>Нет</td><td>The collection page number</td></tr><tr><td>itemsPerPage</td><td>query</td><td>integer</td><td>Нет</td><td>The number of items per page</td></tr><tr><td>search</td><td>query</td><td>string</td><td>Нет</td><td>Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.attribute collection</summary><p><code>application/json</code></p><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;totalItems&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    },
+    &quot;items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AdminAttributeListItem&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;items&quot;,
+    &quot;totalItems&quot;
+  ]
+}</code></pre></details></div></details>
+<details class="api-operation" id="get-example-rewards-admin-attributes-attributeId-values"><summary><span class="api-method">GET</span> <code>/example/rewards/admin/attributes/{attributeId}/values</code> <span>Получение списка значений атрибутов в магазине</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>page</td><td>query</td><td>integer</td><td>Нет</td><td>The collection page number</td></tr><tr><td>itemsPerPage</td><td>query</td><td>integer</td><td>Нет</td><td>The number of items per page</td></tr><tr><td>attributeId</td><td>path</td><td>string</td><td>Да</td><td>rewards.attributе identifier</td></tr><tr><td>search</td><td>query</td><td>string</td><td>Нет</td><td>Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.attribute-values collection</summary><p><code>application/json</code></p><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;totalItems&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    },
+    &quot;items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AdminAttributeValueListItem&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;items&quot;,
+    &quot;totalItems&quot;
+  ]
+}</code></pre></details></div></details>
+<details class="api-operation" id="get-example-rewards-admin-attributes-attributeId-values-id"><summary><span class="api-method">GET</span> <code>/example/rewards/admin/attributes/{attributeId}/values/{id}</code> <span>Получение значения атрибута магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.value-attributе identifier</td></tr><tr><td>attributeId</td><td>path</td><td>string</td><td>Да</td><td>rewards.attributе identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.attributе-value resource</summary><p><code>application/json</code></p><p><a href="#schema-AdminAttributeValueDetail">AdminAttributeValueDetail</a></p></details><details class="api-response"><summary><code>404</code> Resource not found</summary></details></div></details>
+<details class="api-operation" id="patch-example-rewards-admin-attributes-attributeId-values-id"><summary><span class="api-method">PATCH</span> <code>/example/rewards/admin/attributes/{attributeId}/values/{id}</code> <span>Изменение значения атрибута магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.value-attributе identifier</td></tr><tr><td>attributeId</td><td>path</td><td>string</td><td>Да</td><td>rewards.attributе identifier</td></tr></tbody></table></div><h3>Тело запроса</h3><p><code>application/json</code></p><p><a href="#schema-AdminAttributeValueUpdate">AdminAttributeValueUpdate</a></p><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.attributе resource updated</summary><p><code>application/json</code></p><p><a href="#schema-AdminAttributeValueDetail">AdminAttributeValueDetail</a></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details><details class="api-response"><summary><code>404</code> Resource not found</summary></details></div></details></section>
+<section class="spec-section" id="group-1"><h2>Магазин вознаграждений. Админ</h2>
+<details class="api-operation" id="get-example-rewards-admin-products"><summary><span class="api-method">GET</span> <code>/example/rewards/admin/products</code> <span>Получение списка товаров в магазине</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>page</td><td>query</td><td>integer</td><td>Нет</td><td>The collection page number</td></tr><tr><td>itemsPerPage</td><td>query</td><td>integer</td><td>Нет</td><td>The number of items per page</td></tr><tr><td>search</td><td>query</td><td>string</td><td>Нет</td><td>Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.</td></tr><tr><td>deleted</td><td>query</td><td>string</td><td>Нет</td><td>Выводит удаленные записи (**only** - только удаленные, **with** - включая удаленные).</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.products collection</summary><p><code>application/json</code></p><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;totalItems&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    },
+    &quot;items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AdminProductListItem&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;items&quot;,
+    &quot;totalItems&quot;
+  ]
+}</code></pre></details></div></details>
+<details class="api-operation" id="post-example-rewards-admin-products"><summary><span class="api-method">POST</span> <code>/example/rewards/admin/products</code> <span>Добавление товара в магазина</span></summary><div class="api-body"><h3>Тело запроса</h3><p><code>application/json</code></p><p><a href="#schema-AdminProductCreate">AdminProductCreate</a></p><h3>Ответы</h3><details class="api-response"><summary><code>201</code> rewards.product resource created</summary><p><code>application/json</code></p><p><a href="#schema-AdminVariantFeatureDetail">AdminVariantFeatureDetail</a></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details></div></details>
+<details class="api-operation" id="get-example-rewards-admin-products-id"><summary><span class="api-method">GET</span> <code>/example/rewards/admin/products/{id}</code> <span>Получение товара магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.product identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.product-attribute resource</summary><p><code>application/json</code></p><p><a href="#schema-AdminVariantFeatureDetail">AdminVariantFeatureDetail</a></p></details><details class="api-response"><summary><code>404</code> Resource not found</summary></details></div></details>
+<details class="api-operation" id="delete-example-rewards-admin-products-id"><summary><span class="api-method">DELETE</span> <code>/example/rewards/admin/products/{id}</code> <span>Удаление товара магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.product identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>204</code> rewards.product resource deleted</summary></details><details class="api-response"><summary><code>404</code> Resource not found</summary></details></div></details>
+<details class="api-operation" id="put-example-rewards-admin-products-id"><summary><span class="api-method">PUT</span> <code>/example/rewards/admin/products/{id}</code> <span>Изменение товара магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.product identifier</td></tr></tbody></table></div><h3>Тело запроса</h3><p><code>application/json</code></p><p><a href="#schema-AdminProductUpdate">AdminProductUpdate</a></p><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.product resource updated</summary><p><code>application/json</code></p><p><a href="#schema-AdminVariantFeatureDetail">AdminVariantFeatureDetail</a></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details><details class="api-response"><summary><code>404</code> Resource not found</summary></details></div></details>
+<details class="api-operation" id="post-example-rewards-admin-products-id-restore"><summary><span class="api-method">POST</span> <code>/example/rewards/admin/products/{id}/restore</code> <span>Восстановление товара магазина</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.product identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>204</code> rewards.product resource created</summary><p><code>application/json</code></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details></div></details>
+<details class="api-operation" id="post-example-rewards-admin-orders-id-statuses"><summary><span class="api-method">POST</span> <code>/example/rewards/admin/orders/{id}/statuses</code> <span>Установка статуса заказа</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.order identifier</td></tr></tbody></table></div><h3>Тело запроса</h3><p><code>application/json</code></p><p><a href="#schema-OrderStatusChange">OrderStatusChange</a></p><h3>Ответы</h3><details class="api-response"><summary><code>204</code> rewards.order.status resource created</summary><p><code>application/json</code></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details></div></details></section>
+<section class="spec-section" id="group-2"><h2>Магазин вознаграждений</h2>
+<details class="api-operation" id="get-example-rewards-products"><summary><span class="api-method">GET</span> <code>/example/rewards/products</code> <span>Получение списка Товаров в магазине</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>page</td><td>query</td><td>integer</td><td>Нет</td><td>The collection page number</td></tr><tr><td>itemsPerPage</td><td>query</td><td>integer</td><td>Нет</td><td>The number of items per page</td></tr><tr><td>search</td><td>query</td><td>string</td><td>Нет</td><td>Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.products collection</summary><p><code>application/json</code></p><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;totalItems&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    },
+    &quot;items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/CatalogListItem&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;items&quot;,
+    &quot;totalItems&quot;
+  ]
+}</code></pre></details></div></details>
+<details class="api-operation" id="get-example-rewards-products-id"><summary><span class="api-method">GET</span> <code>/example/rewards/products/{id}</code> <span>Получение товара в магазине</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.product identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.products collection</summary><p><code>application/json</code></p><p><a href="#schema-CatalogProduct">CatalogProduct</a></p></details></div></details>
+<details class="api-operation" id="get-example-rewards-categories"><summary><span class="api-method">GET</span> <code>/example/rewards/categories</code> <span>Получение списка категорий в магазине</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>page</td><td>query</td><td>integer</td><td>Нет</td><td>The collection page number</td></tr><tr><td>itemsPerPage</td><td>query</td><td>integer</td><td>Нет</td><td>The number of items per page</td></tr><tr><td>search</td><td>query</td><td>string</td><td>Нет</td><td>Возвращает сущности, где каждое слово запроса встречается хотя бы в одном из свойств: name.</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.categories collection</summary><p><code>application/json</code></p><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;totalItems&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    },
+    &quot;items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/CatalogCategoryListItem&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;items&quot;,
+    &quot;totalItems&quot;
+  ]
+}</code></pre></details></div></details>
+<details class="api-operation" id="get-example-rewards-account-orders"><summary><span class="api-method">GET</span> <code>/example/rewards/account/orders</code> <span>Получение списка заказов</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>page</td><td>query</td><td>integer</td><td>Нет</td><td>The collection page number</td></tr><tr><td>itemsPerPage</td><td>query</td><td>integer</td><td>Нет</td><td>The number of items per page</td></tr><tr><td>createdAt[before]</td><td>query</td><td>string</td><td>Нет</td><td></td></tr><tr><td>createdAt[after]</td><td>query</td><td>string</td><td>Нет</td><td></td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.order collection</summary><p><code>application/json</code></p><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;totalItems&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;example&quot;: 1
+    },
+    &quot;items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/OrderListItem&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;items&quot;,
+    &quot;totalItems&quot;
+  ]
+}</code></pre></details></div></details>
+<details class="api-operation" id="post-example-rewards-account-orders"><summary><span class="api-method">POST</span> <code>/example/rewards/account/orders</code> <span>Создание заказа</span></summary><div class="api-body"><h3>Тело запроса</h3><p><code>application/json</code></p><p><a href="#schema-OrderCreateResult">OrderCreateResult</a></p><h3>Ответы</h3><details class="api-response"><summary><code>201</code> rewards.order resource created</summary><p><code>application/json</code></p><p><a href="#schema-OrderDetail">OrderDetail</a></p></details><details class="api-response"><summary><code>400</code> Invalid input</summary></details><details class="api-response"><summary><code>422</code> Unprocessable entity</summary></details></div></details>
+<details class="api-operation" id="get-example-rewards-account-orders-id"><summary><span class="api-method">GET</span> <code>/example/rewards/account/orders/{id}</code> <span>Получение данных заказа</span></summary><div class="api-body"><h3>Параметры запроса</h3><div class="table-wrap" role="region" aria-label="Параметры запроса" tabindex="0"><table><thead><tr><th scope="col">Имя</th><th scope="col">Расположение</th><th scope="col">Тип</th><th scope="col">Обязательный</th><th scope="col">Описание</th></tr></thead><tbody><tr><td>id</td><td>path</td><td>string</td><td>Да</td><td>rewards.order identifier</td></tr></tbody></table></div><h3>Ответы</h3><details class="api-response"><summary><code>200</code> rewards.order </summary><p><code>application/json</code></p><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;totalItems&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0,
+      &quot;example&quot;: 1
+    },
+    &quot;items&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/OrderDetail&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;items&quot;,
+    &quot;totalItems&quot;
+  ]
+}</code></pre></details></div></details></section>
+    <section class="spec-section" id="schemas"><h2>Схемы данных</h2>
+      <p>В исходном файле есть ссылка на схему товарного остатка без её определения. В публичной копии это отмечено в схеме <a href="#schema-InventoryProduct">InventoryProduct</a>.</p>
+      <details class="api-operation" id="schema-OrderStatusChange"><summary>OrderStatusChange</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;required&quot;: [
+    &quot;status&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;status&quot;: {
+      &quot;description&quot;: &quot;Устанавливаемый статус&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;done&quot;,
+        &quot;approved&quot;,
+        &quot;rejected&quot;
+      ]
+    },
+    &quot;comment&quot;: {
+      &quot;maxLength&quot;: 255,
+      &quot;writeOnly&quot;: true,
+      &quot;description&quot;: &quot;Комментарий&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-ProductLookup"><summary>ProductLookup</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Худи&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;description&quot;: {
+      &quot;example&quot;: &quot;Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;category&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminCategoryDetail&quot;
+    },
+    &quot;price&quot;: {
+      &quot;example&quot;: 20,
+      &quot;type&quot;: &quot;integer&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-OrderReference"><summary>OrderReference</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;images&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductMedia&quot;
+      }
+    },
+    &quot;quantity&quot;: {
+      &quot;description&quot;: &quot;Количество товара в заказе&quot;,
+      &quot;example&quot;: 1,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;attributes&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/VariantFeatureValues&quot;
+      }
+    },
+    &quot;product&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/ProductLookup&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-OrderCreateReference"><summary>OrderCreateReference</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;productItemId&quot;: {
+      &quot;description&quot;: &quot;Идентификатор товара в заказе&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;quantity&quot;: {
+      &quot;description&quot;: &quot;Количество товара в заказе&quot;,
+      &quot;example&quot;: 1,
+      &quot;type&quot;: [
+        &quot;integer&quot;,
+        &quot;null&quot;
+      ]
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-OrderListItem"><summary>OrderListItem</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;status&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;description&quot;: &quot;Текущий статус&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;pending&quot;,
+        &quot;approved&quot;
+      ]
+    },
+    &quot;createdAt&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;date-time&quot;
+    },
+    &quot;officeName&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;example&quot;: &quot;Реманова&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    },
+    &quot;assignedPerson&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;$ref&quot;: &quot;#/components/schemas/Recipient&quot;
+    }
+  },
+  &quot;required&quot;: [
+    &quot;amount&quot;
+  ]
+}</code></pre></div></details>
+<details class="api-operation" id="schema-Recipient"><summary>Recipient</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;example&quot;: &quot;Иванов Иван&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;avatarUrl&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;example&quot;: &quot;/resources/public/media/file-name.jpeg&quot;,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-OrderDetail"><summary>OrderDetail</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;status&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;description&quot;: &quot;Текущий статус&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;enum&quot;: [
+        &quot;pending&quot;,
+        &quot;approved&quot;
+      ]
+    },
+    &quot;createdAt&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;date-time&quot;
+    },
+    &quot;office&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;$ref&quot;: &quot;#/components/schemas/PickupPoint&quot;
+    },
+    &quot;assignedPerson&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;$ref&quot;: &quot;#/components/schemas/Recipient&quot;
+    },
+    &quot;items&quot;: {
+      &quot;description&quot;: &quot;Список Товаров к заказу&quot;,
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/OrderReference&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-PickupPoint"><summary>PickupPoint</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;example&quot;: &quot;Реманова&quot;
+    },
+    &quot;country&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;,
+      &quot;example&quot;: &quot;Кипр&quot;
+    },
+    &quot;code&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;cy1&quot;
+    },
+    &quot;address&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;example&quot;: &quot;г Лимассол, ул Ленина, дом 2&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-OrderCreateResult"><summary>OrderCreateResult</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;officeId&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;assignedPerson&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;products&quot;: {
+      &quot;description&quot;: &quot;Список Товаров к заказу&quot;,
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/OrderCreateReference&quot;
+      }
+    }
+  },
+  &quot;required&quot;: [
+    &quot;amount&quot;
+  ]
+}</code></pre></div></details>
+<details class="api-operation" id="schema-CatalogListItem"><summary>CatalogListItem</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Хуgди&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;images&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductMedia&quot;
+      }
+    },
+    &quot;category&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminCategoryDetail&quot;
+    },
+    &quot;avaiableAttributes&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AvailableAttributes&quot;
+      }
+    },
+    &quot;productItems&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductVariant&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AvailableAttributes"><summary>AvailableAttributes</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;attributeCode&quot;: {
+      &quot;example&quot;: &quot;color&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Зелёный&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-CatalogProduct"><summary>CatalogProduct</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Худи&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;description&quot;: {
+      &quot;example&quot;: &quot;Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;images&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductMedia&quot;
+      }
+    },
+    &quot;category&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminCategoryDetail&quot;
+    },
+    &quot;avaiableAttributes&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AvailableAttributes&quot;
+      }
+    },
+    &quot;productItems&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductVariant&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminAttributeListItem"><summary>AdminAttributeListItem</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;color&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminAttributeValueListItem"><summary>AdminAttributeValueListItem</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Зелёный&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminAttributeValueCreate"><summary>AdminAttributeValueCreate</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;required&quot;: [
+    &quot;name&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;name&quot;: {
+      &quot;maxLength&quot;: 255,
+      &quot;example&quot;: &quot;Зелёный&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;attributId&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminAttributeValueDetail"><summary>AdminAttributeValueDetail</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Зелёный&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminAttributeValueUpdate"><summary>AdminAttributeValueUpdate</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;name&quot;: {
+      &quot;maxLength&quot;: 255,
+      &quot;example&quot;: &quot;Зелёный&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-VariantFeatureLink"><summary>VariantFeatureLink</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;attribute&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminAttributeListItem&quot;
+    },
+    &quot;attributeValue&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminAttributeValueDetail&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-ProductMedia"><summary>ProductMedia</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;path&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ]
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-ProductVariant"><summary>ProductVariant</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;quantity&quot;: {
+      &quot;example&quot;: 3,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;images&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductMedia&quot;
+      }
+    },
+    &quot;attributes&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/VariantFeatureValues&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-VariantFeatureValues"><summary>VariantFeatureValues</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;attributeCode&quot;: {
+      &quot;example&quot;: &quot;color&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;valueId&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminVariantFeatureListItem"><summary>AdminVariantFeatureListItem</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Худи&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;price&quot;: {
+      &quot;example&quot;: 20,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;category&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminCategoryDetail&quot;
+    },
+    &quot;inventoryProduct&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/InventoryProduct&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminVariantFeatureCreate"><summary>AdminVariantFeatureCreate</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;required&quot;: [
+    &quot;name&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;quantity&quot;: {
+      &quot;example&quot;: 3,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;imageIds&quot;: {
+      &quot;uniqueItems&quot;: true,
+      &quot;example&quot;: [
+        &quot;123e4567-e89b-12d3-a456-426614174000&quot;
+      ],
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
+    },
+    &quot;attributeIds&quot;: {
+      &quot;uniqueItems&quot;: true,
+      &quot;example&quot;: [
+        &quot;123e4567-e89b-12d3-a456-426614174000&quot;
+      ],
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-VariantFeatureShortLink"><summary>VariantFeatureShortLink</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;attributeId&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;attributeValueId&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminVariantFeatureDetail"><summary>AdminVariantFeatureDetail</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Худи&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;description&quot;: {
+      &quot;example&quot;: &quot;Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;images&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductMedia&quot;
+      }
+    },
+    &quot;category&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminCategoryDetail&quot;
+    },
+    &quot;productItems&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductVariant&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminVariantFeatureUpdate"><summary>AdminVariantFeatureUpdate</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;quantity&quot;: {
+      &quot;example&quot;: 3,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;imageIds&quot;: {
+      &quot;uniqueItems&quot;: true,
+      &quot;example&quot;: [
+        &quot;123e4567-e89b-12d3-a456-426614174000&quot;
+      ],
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
+    },
+    &quot;attributeIds&quot;: {
+      &quot;uniqueItems&quot;: true,
+      &quot;example&quot;: [
+        &quot;123e4567-e89b-12d3-a456-426614174000&quot;
+      ],
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminProductListItem"><summary>AdminProductListItem</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Худи&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;description&quot;: {
+      &quot;example&quot;: &quot;Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;price&quot;: {
+      &quot;example&quot;: 20,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;image&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductMedia&quot;
+      }
+    },
+    &quot;category&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminCategoryDetail&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminProductCreate"><summary>AdminProductCreate</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;required&quot;: [
+    &quot;name&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Худи&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;description&quot;: {
+      &quot;example&quot;: &quot;Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;price&quot;: {
+      &quot;example&quot;: 20,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;categoryId&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;productItems&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AdminVariantFeatureCreate&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminProductDetail"><summary>AdminProductDetail</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Худи&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;description&quot;: {
+      &quot;example&quot;: &quot;Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;price&quot;: {
+      &quot;example&quot;: 20,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;image&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/ProductMedia&quot;
+      }
+    },
+    &quot;category&quot;: {
+      &quot;$ref&quot;: &quot;#/components/schemas/AdminCategoryDetail&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminProductUpdate"><summary>AdminProductUpdate</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Худи&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;description&quot;: {
+      &quot;example&quot;: &quot;Худи оверсайз сегодня относится к вещам, которые должны быть в базовом наборе. Свободная худи – стильная база для любого образа.&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;price&quot;: {
+      &quot;example&quot;: 20,
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;categoryId&quot;: {
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;productItems&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;$ref&quot;: &quot;#/components/schemas/AdminVariantFeatureUpdate&quot;
+      }
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminCategoryListItem"><summary>AdminCategoryListItem</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Взрослые&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;isDeleted&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-CatalogCategoryListItem"><summary>CatalogCategoryListItem</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Взрослые&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminCategoryCreate"><summary>AdminCategoryCreate</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;required&quot;: [
+    &quot;name&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;name&quot;: {
+      &quot;maxLength&quot;: 255,
+      &quot;example&quot;: &quot;Дети&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminCategoryDetail"><summary>AdminCategoryDetail</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: [
+        &quot;string&quot;,
+        &quot;null&quot;
+      ],
+      &quot;format&quot;: &quot;uuid&quot;
+    },
+    &quot;name&quot;: {
+      &quot;example&quot;: &quot;Дети&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;isDeleted&quot;: {
+      &quot;readOnly&quot;: true,
+      &quot;type&quot;: &quot;boolean&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-AdminCategoryUpdate"><summary>AdminCategoryUpdate</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;deprecated&quot;: false,
+  &quot;properties&quot;: {
+    &quot;name&quot;: {
+      &quot;maxLength&quot;: 255,
+      &quot;example&quot;: &quot;Дети&quot;,
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}</code></pre></div></details>
+<details class="api-operation" id="schema-InventoryProduct"><summary>InventoryProduct</summary><div class="api-body"><pre class="api-code" tabindex="0"><code>{
+  &quot;description&quot;: &quot;Ссылка на эту схему присутствует во вложении. Определение схемы в исходном файле отсутствует.&quot;
+}</code></pre></div></details>
+    </section>
+  </main>
+</body>
+</html>
