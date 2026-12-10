@@ -11,7 +11,7 @@
   <a class="skip" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="wordmark" href="./" aria-label="Камилла Веснинская, главная">К<span>В</span></a>
+      <a class="wordmark" href="./" aria-label="Камилла Веснинская, главная">КВ<span>.</span></a>
       <nav aria-label="Разделы портфолио">
         <a href="#cases">Кейсы</a>
         <a href="#experience">Опыт</a>
@@ -22,65 +22,71 @@
   </header>
   <main id="main">
     <section class="hero shell" aria-labelledby="name">
-      <div>
-        <p class="role">Ведущий системный аналитик · Тимлид</p>
-        <h1 id="name">Камилла <br>Веснинская</h1>
-        <p class="intro">Проектирую API, интеграции и пользовательские сценарии. Руководжу двумя командами аналитики, выстраиваю процессы работы с требованиями и провожу ревью.</p>
+      <div class="hero-inner">
+        <p class="role">Ведущий системный аналитик <span aria-hidden="true">·</span> Тимлид</p>
+        <h1 id="name">Камилла Веснинская</h1>
+        <p class="intro">Проектирую API, интеграции и пользовательские сценарии. Руковожу двумя командами аналитики, выстраиваю работу с требованиями и провожу ревью.</p>
         <div class="actions">
           <a class="button primary" href="#cases">Смотреть кейсы <span aria-hidden="true">↓</span></a>
-          <a class="button" href="#experience">Опыт работы</a>
+          <a class="button secondary" href="#experience">Опыт работы</a>
         </div>
       </div>
-      <aside class="hero-panel" aria-label="Направления работы">
-        <p class="panel-title">Направления работы</p>
-        <ul class="focus-list">
-          <li><span>API и данные</span><small>REST API, SQL, JSON Schema</small></li>
-          <li><span>Интеграции и сценарии</span><small>UML, BPMN, PlantUML</small></li>
-          <li><span>Руководство командами</span><small>Требования, ревью, развитие аналитиков</small></li>
-        </ul>
-      </aside>
     </section>
 
     <section class="shell section" id="cases" aria-labelledby="cases-title">
       <h2 id="cases-title">Избранные кейсы</h2>
-      <div class="case-grid">
-        <article class="card">
-          <div class="case-visual lilac" aria-hidden="true">
-            <span>Форма</span><b>→</b><span>Код</span><b>→</b><span>Готово</span>
+
+      <article class="card featured">
+        <div class="card-body">
+          <h3>Конфигурация <br>проекта</h3>
+          <p>Спроектировала экран и API для управления настройками регистрации. Сгруппировала поля по назначению и разделила технические и пользовательские параметры.</p>
+          <a class="button primary" href="demos/project-settings.html">Открыть демо <span class="arrow-out" aria-hidden="true"></span></a>
+        </div>
+        <div class="feature-preview" aria-hidden="true">
+          <div class="preview-window">
+            <div class="preview-toolbar">
+              <strong>Настройки проекта</strong>
+              <span class="preview-select">Атлас <span>⌄</span></span>
+            </div>
+            <div class="preview-group">
+              <strong>Пользовательские настройки</strong>
+              <div><span>Виджет регистрации</span><i class="preview-toggle on"></i></div>
+              <div><span>Приветственное окно</span><i class="preview-toggle"></i></div>
+            </div>
+            <div class="preview-group">
+              <strong>Технические настройки</strong>
+              <div><span>Подтверждение через SMS</span><i class="preview-toggle on"></i></div>
+            </div>
           </div>
+        </div>
+      </article>
+
+      <div class="case-grid">
+        <article class="card case">
+          <ol class="case-flow lavender" aria-label="Шаги регистрации">
+            <li>Заполнение формы</li>
+            <li>Подтверждение кодом</li>
+          </ol>
           <div class="card-body">
             <h3>Двухэтапная регистрация</h3>
             <p>Спроектировала переход от заполнения формы к подтверждению одноразовым кодом.</p>
             <details>
               <summary>Посмотреть решение</summary>
-              <p>На первом шаге пользователь вводит данные, на втором подтверждает их кодом. В спецификации описаны повторная отправка, ошибки проверки и возврат к форме.</p>
+              <p>В спецификации описала повторную отправку кода, ошибки проверки и возврат к форме.</p>
             </details>
           </div>
         </article>
-        <article class="card">
-          <div class="case-visual mint" aria-hidden="true">
-            <span>Проект</span><b>→</b><span>Группы настроек</span>
-          </div>
-          <div class="card-body">
-            <h3>Конфигурация проекта</h3>
-            <p>Спроектировала экран и API для управления настройками регистрации по проектам.</p>
-            <details>
-              <summary>Посмотреть решение</summary>
-              <p>Сгруппировала настройки по назначению, разделила технические и пользовательские параметры. В прототипе можно проверить выбор проекта, поиск и сохранение.</p>
-              <a class="text-link" href="demos/project-settings.html">Открыть демо <span aria-hidden="true">↗</span></a>
-            </details>
-          </div>
-        </article>
-        <article class="card">
-          <div class="case-visual sand" aria-hidden="true">
-            <span>QR-код</span><b>→</b><span>Smart-ID</span>
-          </div>
+        <article class="card case">
+          <ol class="case-flow apricot" aria-label="Шаги регистрации через Smart-ID">
+            <li>Сканирование QR-кода</li>
+            <li>Подтверждение в Smart-ID</li>
+          </ol>
           <div class="card-body">
             <h3>Регистрация через Smart-ID</h3>
             <p>Описала сценарий регистрации с QR-кодом и подтверждением в мобильном приложении.</p>
             <details>
               <summary>Посмотреть решение</summary>
-              <p>Последовательность охватывает заполнение формы, показ QR-кода, подтверждение в Smart-ID и создание аккаунта после успешного ответа сервиса.</p>
+              <p>Последовательность охватывает заполнение формы, показ QR-кода и создание аккаунта после успешного ответа сервиса.</p>
             </details>
           </div>
         </article>
@@ -92,15 +98,15 @@
         <h2 id="experience-title">Опыт работы</h2>
         <ol class="timeline">
           <li>
-            <p class="date">Апрель 2022 — настоящее время</p>
+            <p class="date">Апрель 2022 – настоящее время</p>
             <div><h3>Senior System Analyst Team Lead</h3><p>Руковожу двумя командами аналитики. Развиваю процессы, провожу ревью и участвую в проектировании API, структур данных и интеграций.</p></div>
           </li>
           <li>
-            <p class="date">Июль 2021 — март 2022</p>
+            <p class="date">Июль 2021 – март 2022</p>
             <div><h3>IT-One</h3><p>Системный анализ сервисов для граждан, микросервисов и интеграций с внешними системами.</p></div>
           </li>
           <li>
-            <p class="date">Август 2019 — июль 2021</p>
+            <p class="date">Август 2019 – июль 2021</p>
             <div><h3>Самолёт Девелопмент</h3><p>Руководство командой аналитики на проектах по созданию сервисов для Tableau и автоматизации учётных процессов.</p></div>
           </li>
         </ol>
@@ -112,12 +118,12 @@
       <div class="article-grid">
         <article class="article-card">
           <time datetime="2024-02-27">27 февраля 2024</time>
-          <h3><a href="article1.html">Основы системного анализа <span aria-hidden="true">↗</span></a></h3>
+          <h3><a href="article1.html">Основы системного анализа <span class="arrow-out" aria-hidden="true"></span></a></h3>
           <p>Основные концепции и методы системного анализа, их роль в бизнесе.</p>
         </article>
         <article class="article-card">
           <time datetime="2024-02-27">27 февраля 2024</time>
-          <h3><a href="article2.html">Аутентификация и авторизация <span aria-hidden="true">↗</span></a></h3>
+          <h3><a href="article2.html">Аутентификация и авторизация <span class="arrow-out" aria-hidden="true"></span></a></h3>
           <p>Чем проверка личности отличается от проверки прав доступа.</p>
         </article>
       </div>
@@ -126,7 +132,7 @@
   <footer class="contact" id="contact">
     <div class="shell contact-inner">
       <div><h2>Контакты</h2><p>Камилла Веснинская · Лимассол, Кипр</p></div>
-      <a class="button" href="https://www.linkedin.com/in/vesnik/">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="button" href="https://www.linkedin.com/in/vesnik/">LinkedIn <span class="arrow-out" aria-hidden="true"></span></a>
     </div>
   </footer>
 </body>
