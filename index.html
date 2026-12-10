@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Камилла Веснинская, ведущий системный аналитик и тимлид. Кейсы по регистрации, конфигурации и интеграциям.">
+  <meta name="description" content="Камилла Веснинская, ведущий системный аналитик и тимлид. Технические задания, опыт работы и статьи по системному анализу.">
   <title>Камилла Веснинская · Системный аналитик</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,10 +13,9 @@
     <div class="shell header-inner">
       <a class="wordmark" href="./" aria-label="Камилла Веснинская, главная">КВ<span>.</span></a>
       <nav aria-label="Разделы портфолио">
-        <a href="#cases">Кейсы</a>
+        <a href="#specifications">Техзадания</a>
         <a href="#experience">Опыт</a>
         <a href="#articles">Статьи</a>
-        <a href="#contact">Контакты</a>
       </nav>
     </div>
   </header>
@@ -27,68 +26,22 @@
         <h1 id="name">Камилла Веснинская</h1>
         <p class="intro">Проектирую API, интеграции и пользовательские сценарии. Руковожу двумя командами аналитики, выстраиваю работу с требованиями и провожу ревью.</p>
         <div class="actions">
-          <a class="button primary" href="#cases">Смотреть кейсы <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#specifications">Смотреть техзадания <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="#experience">Опыт работы</a>
         </div>
       </div>
     </section>
 
-    <section class="shell section" id="cases" aria-labelledby="cases-title">
-      <h2 id="cases-title">Избранные кейсы</h2>
-
-      <article class="card featured">
-        <div class="card-body">
-          <h3>Конфигурация <br>проекта</h3>
-          <p>Спроектировала экран и API для управления настройками регистрации. Сгруппировала поля по назначению и разделила технические и пользовательские параметры.</p>
-          <a class="button primary" href="demos/project-settings.html">Открыть демо <span class="arrow-out" aria-hidden="true"></span></a>
-        </div>
-        <div class="feature-preview" aria-hidden="true">
-          <div class="preview-window">
-            <div class="preview-toolbar">
-              <strong>Настройки проекта</strong>
-              <span class="preview-select">Атлас <span>⌄</span></span>
-            </div>
-            <div class="preview-group">
-              <strong>Пользовательские настройки</strong>
-              <div><span>Виджет регистрации</span><i class="preview-toggle on"></i></div>
-              <div><span>Приветственное окно</span><i class="preview-toggle"></i></div>
-            </div>
-            <div class="preview-group">
-              <strong>Технические настройки</strong>
-              <div><span>Подтверждение через SMS</span><i class="preview-toggle on"></i></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <div class="case-grid">
-        <article class="card case">
-          <ol class="case-flow lavender" aria-label="Шаги регистрации">
-            <li>Заполнение формы</li>
-            <li>Подтверждение кодом</li>
-          </ol>
-          <div class="card-body">
-            <h3>Двухэтапная регистрация</h3>
-            <p>Спроектировала переход от заполнения формы к подтверждению одноразовым кодом.</p>
-            <details>
-              <summary>Посмотреть решение</summary>
-              <p>В спецификации описала повторную отправку кода, ошибки проверки и возврат к форме.</p>
-            </details>
-          </div>
+    <section class="shell section" id="specifications" aria-labelledby="specifications-title">
+      <h2 id="specifications-title">Технические задания</h2>
+      <div class="spec-grid">
+        <article class="spec-card">
+          <h3><a href="specs/bookstore-checkout.html">Оформление и оплата заказа в книжном интернет-магазине <span class="arrow-out" aria-hidden="true"></span></a></h3>
+          <p>Корзина, создание заказа, интеграция с платёжным провайдером и статусная модель.</p>
         </article>
-        <article class="card case">
-          <ol class="case-flow apricot" aria-label="Шаги регистрации через Smart-ID">
-            <li>Сканирование QR-кода</li>
-            <li>Подтверждение в Smart-ID</li>
-          </ol>
-          <div class="card-body">
-            <h3>Регистрация через Smart-ID</h3>
-            <p>Описала сценарий регистрации с QR-кодом и подтверждением в мобильном приложении.</p>
-            <details>
-              <summary>Посмотреть решение</summary>
-              <p>Последовательность охватывает заполнение формы, показ QR-кода и создание аккаунта после успешного ответа сервиса.</p>
-            </details>
-          </div>
+        <article class="spec-card">
+          <h3><a href="specs/rewards-store.html">Магазин вознаграждений <span class="arrow-out" aria-hidden="true"></span></a></h3>
+          <p>Каталог, корзина, заказы за баллы, складские остатки и модель данных.</p>
         </article>
       </div>
     </section>
@@ -129,11 +82,8 @@
       </div>
     </section>
   </main>
-  <footer class="contact" id="contact">
-    <div class="shell contact-inner">
-      <div><h2>Контакты</h2><p>Камилла Веснинская · Лимассол, Кипр</p></div>
-      <a class="button" href="https://www.linkedin.com/in/vesnik/">LinkedIn <span class="arrow-out" aria-hidden="true"></span></a>
-    </div>
+  <footer class="site-footer">
+    <p class="shell">Камилла Веснинская · Лимассол, Кипр</p>
   </footer>
 </body>
 </html>
